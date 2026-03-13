@@ -1,0 +1,95 @@
+version: "3.1"
+
+intents:
+  - greet
+  - goodbye
+  - affirm
+  - deny
+  # CHĂN NUÔI
+  - chuan_doan_benh
+  - hois_thuoc
+  - lieu_dung
+  - dinh_duong
+  - giong_gia_suc
+  - giong_gia_cam
+  - cham_soc
+
+entities:
+  - ten_thuoc
+  - ten_benh
+  - loai_dong_vat
+  - do_tuoi
+  - muc_dich
+
+slots:
+  loai_dong_vat:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: loai_dong_vat
+  ten_thuoc_slot:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: ten_thuoc
+  ten_benh_slot:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: ten_benh
+  do_tuoi:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: do_tuoi
+  muc_dich:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: muc_dich
+
+responses:
+  utter_greet:
+    - text: "Chào nông dân! Hỏi tôi về chăn nuôi lợn gà vịt nhé 🐷🐔"
+
+  utter_goodbye:
+    - text: "Chúc bà con chăn nuôi hiệu quả, có gì cứ hỏi tôi nhé!"
+
+  utter_khong_hieu:
+    - text: "Xin lỗi, tôi chưa hiểu rõ câu hỏi. Bà con nói rõ hơn về loài vật, tuổi và triệu chứng/thuốc muốn hỏi nhé!"
+
+  utter_ask_loai_dong_vat:
+    - text: "Bà con đang hỏi về con gì vậy? Lợn, gà, vịt hay loại khác?"
+
+  utter_ask_do_tuoi:
+    - text: "Đàn đang bao nhiêu ngày/tuần/tháng tuổi rồi ạ?"
+
+  utter_ask_muc_dich:
+    - text: "Đàn nuôi để làm gì ạ? Siêu thịt, đẻ trứng hay sinh sản?"
+
+  utter_chua_tieu_chay_lon:
+    - text: >
+        Lợn tiêu chảy: có thể dùng Tylosin 10% 1ml/10kg tiêm bắp 3 ngày liên tiếp,
+        kết hợp O.R.S pha nước uống và men vi sinh (B. subtilis) 2g/con/ngày,
+        giữ chuồng khô sạch, tránh gió lùa.
+
+  utter_huong_dan_dinh_duong_ga_thit:
+    - text: >
+        Gà thịt: 1–3 tuần dùng cám 21–22% đạm, 4–6 tuần 19–20% đạm,
+        đảm bảo đủ nước sạch, bổ sung vitamin tổng hợp 3–5 ngày/tháng.
+
+  utter_huong_dan_dinh_duong_vit:
+    - text: >
+        Vịt siêu thịt: giai đoạn úm giữ ấm tốt, dùng cám 20–21% đạm,
+        sau 3 tuần có thể giảm còn 18–19%, luôn có nước sạch để vịt uống sau ăn.
+
+actions:
+  - action_lookup_thuoc
+  - action_lookup_benh
+  - action_tu_van_dinh_duong
+
